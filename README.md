@@ -1,5 +1,15 @@
 # nyc-taxi-lakehouse
-## Bronze Layer – Initial Ingestion
+
+A Medallion Architecture pipeline on NYC Yellow Taxi data (January–April 2026), built with Databricks Free Edition, PySpark, SQL and Delta Lake.
+
+## How to run
+1. Run `01_setup`, then upload the trip files to `raw/trips` and the zone lookup to `raw/zones`.
+2. Run `02_bronze`, then `03_silver` for the first full load.
+3. Add a new month, rerun `02_bronze`, then run `04_incremental`.
+
+`00_transforms` holds the shared cleaning logic.
+
+## Bronze Layer – Initial Ingestion (January–March 2026)
 
 Successfully ingested the NYC Taxi dataset into the Bronze layer using **Databricks Free Edition**.
 
@@ -10,11 +20,10 @@ Successfully ingested the NYC Taxi dataset into the Bronze layer using **Databri
 
 - **Source:** NYC Taxi Dataset
 - **Architecture:** Medallion Architecture
-- **Status:** Initial ingestion completed and validated.
   
 **Note:** The trip files use `TIMESTAMP_NTZ`, so the `timestampNtz` Delta table feature had to be enabled before loading.
 
-## Silver Layer – Cleaning and Validation
+## Silver Layer – Cleaning and Validation (January–March 2026)
 
 | Result | Row Count |
 |---|---:|
