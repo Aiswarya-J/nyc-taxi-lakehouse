@@ -32,3 +32,16 @@ Successfully ingested the NYC Taxi dataset into the Bronze layer using **Databri
 - Rejected rows are kept with a reason for auditing, not deleted.
 - Each row is counted under the first rule it failed.
 - The data has no trip ID, so duplicates are matched on vendor, timestamps, zones, fare and total.
+
+## Incremental Load – April 2026
+
+| Table | Before | After |
+|---|---:|---:|
+| `bronze_trips` | 11,077,206 | 14,908,446 |
+| `silver_trips` | 10,494,332 | 14,170,139 |
+| `silver_trips_rejected` | 582,874 | 738,307 |
+
+- `COPY INTO` skips files that are already loaded.
+- Only files not yet in Silver are processed, using `MERGE` for good rows.
+- Rerunning the load leaves the row counts unchanged.
+- A rerun test caught duplicate rejected rows, which I fixed in the shared cleaning function.
